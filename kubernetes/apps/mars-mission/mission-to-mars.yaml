@@ -2,8 +2,8 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: swiftster
-  namespace: swiftster
+  name: mars-mission
+  namespace: mars
 spec:
   interval: 15m
   timeout: 5m
