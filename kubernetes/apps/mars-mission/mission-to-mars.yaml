@@ -1,0 +1,41 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: swiftster
+  namespace: swiftster
+spec:
+  interval: 15m
+  timeout: 5m
+  chartRef:
+    kind: OCIRepository
+    name: mars-template
+    namespace: mars
+  values:
+    controllers:
+      main:
+        enabled: true
+        type: deployment
+        containers:
+          main:
+            image:
+              repository: ghcr.io/titusio/mission-to-mars
+              tag: latest
+    service:
+      main:
+        controller: main
+        ports:
+          http:
+            port: 80
+    route:
+      main:
+        parentRefs:
+          - name: traefik-gateway
+            namespace: traefik
+            sectionName: websecure
+        hostnames:
+          - mars.titusio.net
+        rules:
+          - backendRefs:
+              - name: mission-to-mars
+                port: 80
