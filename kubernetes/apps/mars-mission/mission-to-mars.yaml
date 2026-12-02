@@ -37,5 +37,5 @@ spec:
           - mars.titusio.net
         rules:
           - backendRefs:
-              - name: mission-to-mars
+              - name: mars-mission
                 port: 80
