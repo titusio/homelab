@@ -106,6 +106,9 @@ spec:
             - kind: Secret
               name: swiftster-tls
               group: ""
+            - kind: Secret
+              name: mars-tls
+              group: ""
 
     # Enable Observability
     log:
