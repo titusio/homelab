@@ -4,7 +4,7 @@ metadata:
   name: mars-tls
   namespace: traefik
 spec:
-  secretName: swiftster-tls
+  secretName: mars-tls
   issuerRef:
     name: letsencrypt
     kind: ClusterIssuer
