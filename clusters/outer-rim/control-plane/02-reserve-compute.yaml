@@ -1,0 +1,9 @@
+apiVersion: v1alpha1
+kind: KubeletConfig
+config:
+  kubeReserved:
+    cpu: 200m
+    memory: 512Mi
+  systemReserved:
+    cpu: 200m
+    memory: 512Mi
