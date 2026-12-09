@@ -1,0 +1,21 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: mariadb-cluster
+  namespace: mariadb-cluster
+spec:
+  interval: 10m
+  url: oci://ghcr.io/mariadb-cluster/charts/mariadb-cluster
+  ref:
+    tag: "26.10.2"
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: mariadb-cluster
+  namespace: mariadb-cluster
+spec:
+  interval: 10m
+  chartRef:
+    kind: OCIRepository
+    name: mariadb-cluster
