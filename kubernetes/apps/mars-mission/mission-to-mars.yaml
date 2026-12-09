@@ -21,7 +21,7 @@ spec:
             image:
               repository: ghcr.io/titusio/mission-to-mars
               tag: latest
-              imagePullPolicy: Always
+              pullPolicy: Always
     service:
       main:
         controller: main
