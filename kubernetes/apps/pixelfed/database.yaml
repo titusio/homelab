@@ -8,7 +8,7 @@ spec:
     generate: true
   storage:
     size: 10Gi
-    storageClass: hcloud-volumes
+    storageClassName: hcloud-volumes
   resources:
     requests:
       cpu: 100m
