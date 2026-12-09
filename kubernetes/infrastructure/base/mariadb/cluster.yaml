@@ -5,7 +5,7 @@ metadata:
   namespace: mariadb-operator
 spec:
   interval: 10m
-  url: oci://ghcr.io/mariadb-cluster/charts/mariadb-cluster
+  url: oci://ghcr.io/mariadb-operator/charts/mariadb-cluster
   ref:
     tag: "26.10.2"
 ---
