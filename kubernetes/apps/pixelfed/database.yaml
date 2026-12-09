@@ -5,6 +5,8 @@ metadata:
   namespace: pixelfed
 spec:
   rootPasswordSecretKeyRef:
+    name: pixelfed-db
+    key: password
     generate: true
   storage:
     size: 10Gi
