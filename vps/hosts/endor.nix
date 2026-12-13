@@ -3,10 +3,17 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   sshKeys = import ../ssh-keys.nix;
-in {
+in
+{
   vps = {
+    # temp: disable auto update because
+    # pocket id has a breaking change
+    webhook.enable = false;
+    autoUpdate.enable = false;
+
     nixosFlakeHost = "endor";
     secrets.sopsFile = ../../secrets/endor.enc.yaml;
     nixStorage.enable = true;
@@ -28,7 +35,7 @@ in {
               "[STATUS] == 200"
               "[BODY] == I was hoping for Kenobi"
             ];
-            alerts = [{type = "ntfy";}];
+            alerts = [ { type = "ntfy"; } ];
           }
         ];
       };
@@ -44,7 +51,11 @@ in {
     reverse_proxy 100.118.60.94:30027
   '';
 
-  networking.firewall.allowedTCPPorts = [22 80 443];
+  networking.firewall.allowedTCPPorts = [
+    22
+    80
+    443
+  ];
 
   boot.loader.grub = {
     # no need to set devices, disko will add all devices that have a EF02 partition to the list already
@@ -62,7 +73,10 @@ in {
   users.users.titus = {
     isNormalUser = true;
     description = "titus";
-    extraGroups = ["networkmanager" "wheel"];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     openssh.authorizedKeys.keys = sshKeys;
   };
 
