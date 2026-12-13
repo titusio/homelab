@@ -60,6 +60,7 @@ apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: pixelfed-valkey-users
+  namespace: pixelfed
 spec:
   refreshPolicy: CreatedOnce
   target:
