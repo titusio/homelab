@@ -1,0 +1,76 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: pixelfed-valkey
+  namespace: pixelfed
+spec:
+  interval: 12h
+  url: oci://ghcr.io/valkey-io/valkey-helm/valkey
+  ref:
+    tag: 1.0.0
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: pixelfed-valkey
+  namespace: pixelfed
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: pixelfed-valkey
+    namespace: pixelfed
+  values:
+    auth:
+      enabled: true
+      usersExistingSecret: pixelfed-valkey-users
+      aclUsers:
+        default:
+          permissions: "~* &* +@all"
+          passwordKey: default-password
+    persistence:
+      enabled: false
+    replica:
+      enabled: false
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 128Mi
+    extraConfig: |-
+      maxmemory 96mb
+      maxmemory-policy noeviction
+---
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Password
+metadata:
+  name: pixelfed-password
+  namespace: pixelfed
+spec:
+  length: 64
+  digits: 16
+  symbols: 0
+  noUpper: false
+  allowRepeat: true
+  encoding: raw
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: pixelfed-valkey-users
+spec:
+  refreshPolicy: CreatedOnce
+  target:
+    name: pixelfed-valkey-users
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: Password
+          name: pixelfed-password
+      rewrite:
+        - regexp:
+            source: password
+            target: default-password
