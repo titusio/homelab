@@ -9,4 +9,5 @@ resources:
   - ../base/cnpg
   - ../base/mariadb
   - ../base/reflector
+  - ../base/external-secrets
   - ../providers/hetzner

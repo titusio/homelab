@@ -1,0 +1,11 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: eso
+  namespace: external-secrets-operator
+spec:
+  interval: 30m
+  chartRef:
+    kind: OCIRepository
+    name: eso
+    namespace: external-secrets-operator

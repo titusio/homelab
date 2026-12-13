@@ -1,0 +1,15 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: eso
+  namespace: external-secrets-operator
+spec:
+  interval: 12h
+  url: oci://ghcr.io/external-secrets/charts/external-secrets
+  ref:
+    tag: 2.15.0
+  # Chart is signed: the provenance file is a separate layer. Select the
+  # chart layer explicitly.
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+    operation: copy
