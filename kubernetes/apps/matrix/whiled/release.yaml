@@ -57,11 +57,14 @@ spec:
           configSecretKey: config.yaml
         account:
           config: |
-            # Explicitly closed (MAS's own default, stated here on purpose).
-            # Only covers the password/self-service signup form; SSO login
-            # via the upstream OIDC provider is intentionally left open.
+            # Invite-only self-service signup: the password registration form
+            # is open, but needs a registration token (issue them in
+            # element-admin or with `mas-cli manage issue-user-registration-token`)
+            # and a verified email (password_registration_email_required
+            # defaults to true, so this depends on working SMTP).
             account:
-              password_registration_enabled: false
+              password_registration_enabled: true
+              password_registration_token_required: true
       ingress:
         host: account.whiled.net
       postgres:
