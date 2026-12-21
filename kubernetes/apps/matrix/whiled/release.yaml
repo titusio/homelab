@@ -53,8 +53,9 @@ spec:
           from: '"Whiled Matrix" <matrix@whiled.net>'
           reply_to: '"No reply" <no-reply@whiled.net>'
           transport: smtp
-          hostname:
-          port:
+          mode: starttls
+          hostname: smtp.resend.com
+          port: 25
           username:
             configSecret: whiled-mas-smtp-config
             configSecretKey: username
