@@ -48,20 +48,13 @@ spec:
           cpu: 200m
           memory: 256Mi
       additional:
+        # Each `additional` entry is a MAS config snippet (inline `config` or a
+        # Secret). The whole `email:` block lives in the Secret because MAS
+        # can't read just the SMTP username/password from a separate file.
         # https://element-hq.github.io/matrix-authentication-service/reference/configuration.html#email
-        email:
-          from: '"Whiled Matrix" <matrix@whiled.net>'
-          reply_to: '"No reply" <no-reply@whiled.net>'
-          transport: smtp
-          mode: starttls
-          hostname: smtp.resend.com
-          port: 25
-          username:
-            configSecret: whiled-mas-smtp-config
-            configSecretKey: username
-          password:
-            configSecret: whiled-mas-smtp-config
-            configSecretKey: password
+        smtp:
+          configSecret: whiled-mas-smtp-config # apps/outerrim/secrets/whiled-mas-smtp-config.enc.yaml
+          configSecretKey: config.yaml
         account:
           config: |
             # Explicitly closed (MAS's own default, stated here on purpose).
