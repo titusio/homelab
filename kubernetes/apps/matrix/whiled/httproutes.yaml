@@ -82,7 +82,7 @@ spec:
       namespace: traefik
       sectionName: websecure
   hostnames:
-    - maccount.whiled.net
+    - account.whiled.net
   rules:
     - matches:
         - path:
@@ -124,7 +124,7 @@ spec:
       namespace: traefik
       sectionName: websecure
   hostnames:
-    - madmin.whiled.net
+    - admin.whiled.net
   rules:
     - matches:
         - path:

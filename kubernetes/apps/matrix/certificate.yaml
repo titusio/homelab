@@ -19,6 +19,6 @@ spec:
     # whiled server
     - whiled.net # /.well-known/matrix delegation
     - matrix.whiled.net
-    - maccount.whiled.net
+    - account.whiled.net
     - chat.whiled.net
-    - madmin.whiled.net
+    - admin.whiled.net

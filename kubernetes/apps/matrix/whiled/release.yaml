@@ -17,7 +17,7 @@ spec:
 
     wellKnownDelegation:
       additional:
-        client: '{"org.matrix.msc2965.authentication": {"issuer": "https://maccount.whiled.net/", "account": "https://maccount.whiled.net/account/"}}'
+        client: '{"org.matrix.msc2965.authentication": {"issuer": "https://account.whiled.net/", "account": "https://account.whiled.net/account/"}}'
 
     synapse:
       resources:
@@ -63,7 +63,7 @@ spec:
             account:
               password_registration_enabled: false
       ingress:
-        host: maccount.whiled.net
+        host: account.whiled.net
       postgres:
         host: whiled-matrix-db-rw.matrix.svc.cluster.local
         port: 5432
@@ -80,7 +80,7 @@ spec:
 
     elementAdmin:
       ingress:
-        host: madmin.whiled.net
+        host: admin.whiled.net
 
     matrixRTC:
       enabled: false
