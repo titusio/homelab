@@ -6,3 +6,4 @@ resources:
   - mas-db.yaml
   - db.yaml
   - release.yaml
+  - httproutes.yaml

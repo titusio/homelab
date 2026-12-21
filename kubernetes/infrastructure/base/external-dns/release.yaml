@@ -33,6 +33,7 @@ spec:
       - "${domain}"
       - "${publicDomain}"
       - "hitdeck.de"
+      - "whiled.net"
     provider:
       name: webhook
       webhook:
