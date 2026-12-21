@@ -16,3 +16,9 @@ spec:
     - maccount.${publicDomain}
     - chat.${publicDomain}
     - madmin.${publicDomain}
+    # whiled server
+    - whiled.net # /.well-known/matrix delegation
+    - matrix.whiled.net
+    - maccount.whiled.net
+    - chat.whiled.net
+    - madmin.whiled.net

@@ -1,0 +1,25 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: whiled-mas-db
+  namespace: matrix
+spec:
+  cluster:
+    name: whiled-matrix-db
+  name: mas
+  owner: mas
+  databaseReclaimPolicy: retain   # removing the manifest must not drop the data
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: whiled-mas-db
+  namespace: matrix
+spec:
+  cluster:
+    name: whiled-matrix-db
+  name: mas
+  login: true
+  passwordSecret:
+    name: whiled-mas-db          # type kubernetes.io/basic-auth, keys: username, password
+  databaseRoleReclaimPolicy: retain

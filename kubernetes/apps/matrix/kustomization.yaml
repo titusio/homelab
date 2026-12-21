@@ -7,4 +7,5 @@ resources:
   - httproutes.yaml
   - certificate.yaml
   - db
+  - whiled
   # - bridges
