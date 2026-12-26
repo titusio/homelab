@@ -33,7 +33,7 @@ in {
           plugins = [
             "github.com/caddy-dns/hetzner/v2@v2.0.0"
           ];
-          hash = "sha256-Yi3R1kYDf8h8kVaRGc6V/qZDfJHBG/d1EkNlmOxhEak=";
+          hash = "sha256-Y/JXWZ3+zyNNDSBy1cGQif6Ml/ByxdgUTpc7U8V4XkA=";
         };
       };
     })
