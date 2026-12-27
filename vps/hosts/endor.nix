@@ -9,11 +9,6 @@ let
 in
 {
   vps = {
-    # temp: disable auto update because
-    # pocket id has a breaking change
-    webhook.enable = false;
-    autoUpdate.enable = false;
-
     nixosFlakeHost = "endor";
     secrets.sopsFile = ../../secrets/endor.enc.yaml;
     nixStorage.enable = true;
