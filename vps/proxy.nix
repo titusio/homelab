@@ -2,7 +2,8 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   cfg = config.vps.proxy;
   domain = "huebie.family";
   vhosts = [
@@ -36,15 +37,23 @@
       ip = "100.93.235.96";
       port = 30315;
     }
+    {
+      domain = "tituscloud.dev";
+      subdomain = "audiobooks";
+      ip = "100.118.60.94";
+      port = 13378;
+    }
   ];
-in {
+in
+{
   options.vps.proxy.enable = lib.mkEnableOption "proxying for my parents";
 
   config = lib.mkIf cfg.enable {
     # the vhosts below solve DNS-01 against Hetzner
     vps.caddy.hetzner.enable = true;
 
-    services.caddy.virtualHosts = builtins.listToAttrs (map (v: {
+    services.caddy.virtualHosts = builtins.listToAttrs (
+      map (v: {
         name = "${v.subdomain}.${v.domain}";
         value = {
           extraConfig = ''
@@ -54,7 +63,7 @@ in {
             reverse_proxy ${v.ip}:${toString v.port}
           '';
         };
-      })
-      vhosts);
+      }) vhosts
+    );
   };
 }
