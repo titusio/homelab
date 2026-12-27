@@ -59,3 +59,6 @@ talosconfig:
 kubeconfig:
     @mkdir -p ~/.kube
     topf kubeconfig --topfconfig ./clusters/outer-rim/topf.yaml > ~/.kube/config
+
+rebuild host:
+    NIX_SSHOPTS="-p 20022" nh os switch . --hostname {{ host }}--target-host root@{{ host }}
