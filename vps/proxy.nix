@@ -59,6 +59,7 @@ in
           extraConfig = ''
             tls {
               dns hetzner {env.HZTOKEN}
+              propagation_delay 30s
             }
             reverse_proxy ${v.ip}:${toString v.port}
           '';
