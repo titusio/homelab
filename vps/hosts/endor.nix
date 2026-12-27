@@ -13,28 +13,6 @@ in
     secrets.sopsFile = ../../secrets/endor.enc.yaml;
     nixStorage.enable = true;
     pocketId.enable = true;
-    gatus = {
-      enable = true;
-      domain = "status.titusio.net";
-      auth = {
-        enable = true;
-        clientId = "faa246bf-1c4f-49a6-98a3-db3ae538800b";
-      };
-      ntfy.enable = true;
-      settings = {
-        endpoints = [
-          {
-            name = "titusio.net";
-            url = "https://titusio.net";
-            conditions = [
-              "[STATUS] == 200"
-              "[BODY] == I was hoping for Kenobi"
-            ];
-            alerts = [ { type = "ntfy"; } ];
-          }
-        ];
-      };
-    };
     proxy.enable = true;
   };
 
